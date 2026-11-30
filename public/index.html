@@ -10,24 +10,24 @@
 @font-face{font-family:'QTZainText';src:url('fonts/qtzaintext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'QTZainText';src:url('fonts/qtzaintext-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 
-:root {
-  --primary: #cf2a88;
-  --green: #7ec440;
-  --purple-dark: #1a1033;
-  --purple-mid: #2d1f4e;
-  --bg: #fafafa;
-  --card: #ffffff;
-  --text: #111827;
-  --text-sec: #6b7280;
-  --text-muted: #a3a3a3;
-  --border: #e5e7eb;
-  --gray-btn-bg: #e5e5e5;
+:root{
+  --primary:#cf2a88;
+  --green:#7ec440;
+  --purple-dark:#1a1033;
+  --purple-mid:#2d1f4e;
+  --bg:#f5f5f5;
+  --card:#ffffff;
+  --text:#111827;
+  --text-sec:#6b7280;
+  --text-muted:#a3a3a3;
+  --border:#e5e7eb;
+  --gray-btn:#e5e5e5;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
   font-family:'Nunito Sans','QTZainText',sans-serif;
-  background:#ededed;
+  background:#e8e8e8;
   color:var(--text);
   display:flex;justify-content:center;
   -webkit-font-smoothing:antialiased;
@@ -41,189 +41,187 @@ body{
 
 /* ── Header ── */
 .header{
-  background:linear-gradient(180deg, var(--purple-dark) 0%, var(--purple-mid) 100%);
-  padding:14px 16px;
-  padding-top:calc(14px + env(safe-area-inset-top,0px));
+  background:linear-gradient(180deg,var(--purple-dark) 0%,var(--purple-mid) 100%);
+  padding:12px 16px;
+  padding-top:calc(12px + env(safe-area-inset-top,0px));
   display:flex;align-items:center;justify-content:space-between;
   position:sticky;top:0;z-index:100;
+  position:relative;
 }
 .header::after{
   content:'';position:absolute;bottom:0;left:0;right:0;
   height:3px;background:var(--primary);
 }
-.header-icons{display:flex;align-items:center;gap:18px}
-.header-icons button{background:none;border:none;cursor:pointer;color:#fff;display:flex;align-items:center}
-.zain-logo{display:flex;align-items:center}
+.hdr-icons{display:flex;align-items:center;gap:16px}
+.hdr-icons button{background:none;border:none;cursor:pointer;color:#fff;display:flex;align-items:center}
 
-/* ── Page Title ── */
-.page-title-area{padding:20px 20px 14px;background:var(--bg)}
-.page-title{font-size:24px;font-weight:700;color:var(--text)}
+/* ── Title ── */
+.title-area{padding:16px 20px 12px}
+.title-area h1{font-size:22px;font-weight:700;color:var(--text);text-align:right}
+
+/* ── Main Card (tabs + form) ── */
+.main-card{
+  background:var(--card);
+  border-radius:16px;
+  margin:0 16px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  overflow:visible;
+}
 
 /* ── Tabs ── */
-.tabs-wrap{
-  display:flex;
-  margin:0 16px;
-  background:var(--card);
-  border-radius:12px 12px 0 0;
-  box-shadow:0 -2px 10px rgba(0,0,0,0.05);
-  overflow:hidden;
-}
+.tabs{display:flex;border-bottom:1px solid var(--border)}
 .tab{
-  flex:1;display:block;
-  padding:14px 8px;text-align:center;
+  flex:1;
+  display:block;
+  padding:14px 8px;
+  text-align:center;
   font-family:inherit;font-size:14px;font-weight:700;
-  border:none;cursor:pointer;background:var(--card);
+  border:none;
+  border-bottom:2px solid transparent;
+  cursor:pointer;
+  background:transparent;
   color:var(--text-sec);
   text-decoration:none;
-  border-bottom:2px solid var(--border);
+  margin-bottom:-1px;
 }
 .tab.active{
   color:var(--primary);
   border-bottom-color:var(--primary);
 }
 
-/* ── Form Card ── */
-.form-card{
-  background:var(--card);
-  margin:0 16px;
-  padding:20px 16px 24px;
-  border-radius:0 0 12px 12px;
-  box-shadow:0 4px 15px rgba(0,0,0,0.08);
-}
-.section-header{
-  background:#f5f5f5;
-  border-radius:12px;
-  padding:14px 16px;
-  margin-bottom:20px;
-}
-.section-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
-.section-sub{font-size:12px;color:var(--text-sec)}
+/* ── Form inside card ── */
+.form-inner{padding:20px 16px}
+.form-inner[style*="display: none"]{display:none}
 
-/* ── Pay-for dropdown (bill tab) ── */
-.payfor-label{font-size:14px;color:var(--text-sec);margin-bottom:8px}
+.info-box{
+  background:#f3f3f3;
+  border-radius:12px;
+  padding:16px;
+  margin-bottom:16px;
+  text-align:right;
+}
+.info-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.info-sub{font-size:12px;color:var(--text-sec)}
+
+.payfor-row{margin-bottom:16px}
+.payfor-label{font-size:14px;color:var(--text-sec);margin-bottom:6px}
 .payfor-select{
-  width:100%;height:40px;padding:10px 12px;
+  width:100%;height:40px;padding:8px 12px;
   border:1px solid var(--border);border-radius:8px;
   font-family:inherit;font-size:14px;font-weight:600;
   color:var(--text);background:var(--card);
   cursor:pointer;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:left 12px center;
-  margin-bottom:20px;
 }
 
-/* ── Fields ── */
-.field-label{font-size:14px;font-weight:500;color:var(--text);display:block;margin-bottom:8px}
+.field-label{font-size:14px;font-weight:600;color:var(--text);display:block;margin-bottom:6px;text-align:right}
 .input-field{
-  width:100%;height:40px;padding:10px 12px;
+  width:100%;height:40px;padding:8px 12px;
   border:1px solid var(--border);border-radius:8px;
   font-family:inherit;font-size:16px;color:var(--text);
   background:var(--card);outline:none;
   text-align:right;direction:ltr;
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 .input-field::placeholder{color:var(--text-muted)}
-.input-field:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(207,42,136,0.1)}
+.input-field:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(207,42,136,0.08)}
 
-/* ── Amount Selector ── */
-.amount-label{font-size:14px;color:var(--text-sec);margin-bottom:8px}
-.amount-btn{
-  width:100%;padding:12px;
+.amt-label{font-size:14px;color:var(--text-sec);margin-bottom:6px;text-align:right}
+.amt-btn{
+  width:100%;padding:16px 12px;
   border:1px solid var(--border);border-radius:8px;
   background:var(--card);cursor:pointer;
   display:flex;align-items:center;justify-content:space-between;
   font-family:inherit;
-  margin-bottom:16px;
 }
-.amount-btn:hover{border-color:var(--primary)}
-.amount-info{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
-.amount-price{font-size:14px;font-weight:700;color:var(--text)}
-.amount-validity{font-size:13px;color:var(--text-sec)}
-.amount-arrow{color:var(--text-sec)}
+.amt-btn:hover{border-color:#ccc}
+.amt-right{text-align:right}
+.amt-price{font-size:14px;font-weight:700;color:var(--text);display:block}
+.amt-valid{font-size:13px;color:var(--text-sec);display:flex;align-items:center;gap:4px;margin-top:4px}
+.amt-valid svg{color:var(--primary)}
+.amt-arrow{color:var(--text-sec)}
 
-.amount-list{
+.amt-list{
   border:1px solid var(--border);border-radius:8px;
-  overflow:hidden;margin-top:-12px;margin-bottom:16px;
-  background:var(--card);
+  overflow:hidden;margin-top:8px;background:var(--card);
 }
-.amount-list.hidden{display:none}
+.amt-list.hidden{display:none}
 .amt-opt{
   display:flex;justify-content:space-between;align-items:center;
   padding:12px 16px;border-bottom:1px solid var(--border);
   cursor:pointer;font-size:14px;
 }
 .amt-opt:last-child{border-bottom:none}
-.amt-opt:hover{background:#f5f5f5}
-.amt-opt.selected{background:rgba(207,42,136,0.05)}
-.amt-opt.selected .amt-price{color:var(--primary)}
-.amt-price{font-weight:700;color:var(--text)}
-.amt-valid{color:var(--text-sec);font-size:13px}
+.amt-opt:hover{background:#f9f9f9}
+.amt-opt.selected{background:rgba(207,42,136,0.04)}
+.amt-opt.selected .opt-price{color:var(--primary)}
+.opt-price{font-weight:700}
+.opt-valid{color:var(--text-sec);font-size:13px}
 
-/* ── Buttons ── */
+/* ── Below Card ── */
+.below-card{margin:0 16px;padding:16px 0}
 .add-btn{
-  width:100%;height:40px;border:none;
-  border-radius:10px;background:var(--gray-btn-bg);
+  width:100%;height:42px;border:none;
+  border-radius:10px;background:var(--gray-btn);
   color:var(--text-muted);font-family:inherit;
   font-size:14px;font-weight:700;cursor:pointer;
 }
-.add-btn:hover{background:#d4d4d4}
-
-.total-section{border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+.divider{height:1px;background:var(--border);margin:16px 0}
 .total-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .total-label{font-size:20px;font-weight:700;color:var(--text)}
-.total-value{font-size:20px;font-weight:700;color:var(--green)}
-
-.pay-btn{
-  width:100%;height:40px;border:none;
-  border-radius:10px;background:var(--gray-btn-bg);
+.total-val{font-size:20px;font-weight:700;color:var(--green)}
+.action-btn{
+  width:100%;height:42px;border:none;
+  border-radius:10px;background:var(--gray-btn);
   color:var(--text-muted);font-family:inherit;
   font-size:14px;font-weight:700;cursor:pointer;
 }
-.pay-btn.enabled{background:var(--primary);color:#fff}
-.pay-btn.enabled:hover{filter:brightness(1.1)}
+.action-btn.on{background:var(--primary);color:#fff}
+.action-btn.on:hover{filter:brightness(1.08)}
 
 /* ── Footer ── */
 .footer{
-  background:linear-gradient(180deg, var(--purple-mid) 0%, var(--purple-dark) 100%);
-  padding:0 0 20px;margin-top:24px;
+  background:linear-gradient(180deg,var(--purple-mid) 0%,var(--purple-dark) 100%);
+  margin-top:24px;
 }
-.footer-section{
+.ft-row{
   border-bottom:1px solid rgba(255,255,255,0.12);
-  padding:16px 20px;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;text-align:center;
 }
-.footer-section-title{font-size:16px;font-weight:700;color:#fff}
-.footer-plus{font-size:20px;color:rgba(255,255,255,0.6)}
-.social-row{display:flex;align-items:center;justify-content:space-around;padding:20px 30px}
-.social-icon{
-  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
-  color:#fff;font-size:22px;border:2px solid rgba(255,255,255,0.3);border-radius:10px;
+.ft-row span{font-size:18px;font-weight:700;color:#fff}
+.social-row{display:flex;align-items:center;justify-content:space-around;padding:20px 40px}
+.soc{
+  width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,0.3);border-radius:12px;color:#fff;font-size:22px;
 }
-.footer-link{text-align:center;padding:14px 20px;font-size:15px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,0.12)}
-.track-section{padding:16px 20px}
-.track-title{text-align:center;font-size:15px;font-weight:700;color:#fff;margin-bottom:12px}
-.track-input-row{display:flex;align-items:center;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden}
-.track-input{flex:1;padding:12px 16px;border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;color:#fff;text-align:right}
-.track-input::placeholder{color:rgba(255,255,255,0.5)}
-.track-arrow{padding:12px;color:rgba(255,255,255,0.6);display:flex;background:none;border:none;cursor:pointer}
-.footer-logo{text-align:center;padding:24px 20px 8px;display:flex;align-items:center;justify-content:center}
-.footer-privacy{text-align:center;font-size:13px;color:rgba(255,255,255,0.7);padding:8px 20px}
-.footer-copy{text-align:center;font-size:11px;color:rgba(255,255,255,0.5);padding:4px 20px 16px}
+.ft-link{text-align:center;padding:16px 20px;font-size:16px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,0.12)}
+.ft-track{padding:16px 20px}
+.ft-track-title{text-align:center;font-size:16px;font-weight:700;color:#fff;margin-bottom:12px}
+.ft-track-row{display:flex;align-items:center;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden}
+.ft-track-input{flex:1;padding:12px 16px;border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;color:#fff;text-align:right}
+.ft-track-input::placeholder{color:rgba(255,255,255,0.5)}
+.ft-track-arrow{padding:12px;color:rgba(255,255,255,0.6);display:flex;background:none;border:none;cursor:pointer}
+.ft-logo{text-align:center;padding:24px 20px 8px;display:flex;align-items:center;justify-content:center}
+.ft-priv{text-align:center;font-size:13px;color:rgba(255,255,255,0.7);padding:8px 20px}
+.ft-copy{text-align:center;font-size:11px;color:rgba(255,255,255,0.5);padding:4px 20px 20px}
 
 /* ── Bottom Nav ── */
-.bottom-nav{
+.bnav{
   position:sticky;bottom:0;background:var(--card);
-  border-top:1px solid var(--border);display:flex;align-items:center;
-  padding:8px 0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:100;
+  border-top:1px solid var(--border);display:flex;
+  padding:6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:100;
 }
-.nav-item{
-  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
-  text-decoration:none;color:var(--text-sec);font-size:11px;font-weight:600;
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--text-sec);font-size:10px;font-weight:600;
   background:none;border:none;cursor:pointer;font-family:inherit;padding:4px 0;
+  text-decoration:none;
 }
-.nav-item svg{color:var(--text-sec)}
+.bnav-item svg{width:22px;height:22px;color:var(--text-sec)}
 
-.field-error{color:#dc2626;font-size:12px;font-weight:600;margin-top:-12px;margin-bottom:12px;display:none}
+.field-error{color:#dc2626;font-size:12px;font-weight:600;margin-top:-10px;margin-bottom:10px;display:none}
 .field-error.show{display:block}
 </style>
 </head>
@@ -233,219 +231,207 @@ body{
 
   <!-- Header -->
   <header class="header">
-    <div class="zain-logo">
-      <svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 203.324 54.35">
+    <div style="display:flex;align-items:center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="110" height="30" viewBox="0 0 203.324 54.35">
         <g transform="translate(-153.197 -226.796)">
           <path d="M408.446,277.569V246.3A7.048,7.048,0,0,0,406.6,241a7.464,7.464,0,0,0-5.453-2,4.667,4.667,0,0,0-.561.022V270.3a7.024,7.024,0,0,0,1.843,5.285,7.472,7.472,0,0,0,5.436,2c.177,0,.389,0,.578-.017Zm.716-46.143a4.645,4.645,0,1,0-4.647,4.659,4.642,4.642,0,0,0,4.647-4.659Zm-23.549,30.99V270.3a7,7,0,0,0,1.849,5.285,7.507,7.507,0,0,0,5.447,2c.183,0,.389,0,.572-.017v-16.8c0-7.23-1.971-12.094-5.48-15.881-3.615-3.887-9.017-6.136-15.275-6.136-12,0-20.323,8.79-20.323,20.239,0,11.25,7.7,18.757,17.691,18.757,7.7,0,12.327-4.581,12.327-9.95a11.14,11.14,0,0,0-2-6.2c-1.11,5.775-4.3,8.951-9.445,8.951-5.492,0-10.322-4.164-10.322-11.755,0-7.463,4.842-12.566,12.094-12.566a12.059,12.059,0,0,1,8.756,3.437c2.6,2.571,4.109,6.513,4.109,12.749ZM447,267.241a.306.306,0,0,1-.239-.15c-5.642-7.346-16-20.884-18.246-23.838-2.376-3.092-4.236-4.109-6.691-4.109a5.744,5.744,0,0,0-4.292,1.738,7.548,7.548,0,0,0-1.694,5.192V270.3a6.983,6.983,0,0,0,1.843,5.285,7.275,7.275,0,0,0,5.314,2,3.841,3.841,0,0,0,.444-.017V249.8c0-.2.089-.311.222-.311.1,0,.161.044.239.161,3.309,4.3,15.864,20.722,18.268,23.81,2.377,3.087,4.226,4.126,6.668,4.126a5.737,5.737,0,0,0,4.3-1.727,7.561,7.561,0,0,0,1.7-5.192V246.441a7.108,7.108,0,0,0-1.849-5.308,7.307,7.307,0,0,0-5.325-1.988c-.155,0-.271,0-.438.012v27.785c0,.2-.095.3-.222.3Zm-123.685,2.9c-.311,0-.489-.105-.489-.311a.571.571,0,0,1,.267-.388c2.415-1.955,18.391-14.843,20.828-16.847,4.236-3.41,5.125-5.076,5.125-7.5a5.111,5.111,0,0,0-1.772-3.854c-1.282-1.088-3.2-1.677-6.3-1.677H313.762V240a7.277,7.277,0,0,0,1,3.953c1.1,1.577,3.176,2.488,5.98,2.488H338.61c.317,0,.489.094.489.256,0,.139-.078.233-.278.383-2.526,2.049-17.275,13.948-20.95,16.886-4.247,3.409-5.091,5.108-5.091,7.523a5.086,5.086,0,0,0,1.777,3.837c1.283,1.094,3.2,1.694,6.314,1.694h28.462v-.272a6.391,6.391,0,0,0-1.782-4.859c-1.388-1.282-3.187-1.749-6.558-1.749Z" fill="#fff"/>
           <path d="M196.624,252.225c0-4.532-3.486-7.962-8.462-7.58-10.557.81-11.92,12.819-5.048,13.587,7.186.8,9.758-6.8,9.9-7.223a0,0,0,0,1,.007,0c.016.515.4,10.971-10.263,10.971a8.292,8.292,0,0,1-8.392-8.452c0-5.817,5.658-11.6,13.64-11.91,4.471-.173,7.417.883,9.725,3.191,4.7,4.7,3.349,13.521-.458,17.876-6.042,6.912-14.535,8.668-22.448,5.12s-10.749-13.821-5.953-22.417c1.763-3.161,8.169-10.206,19.178-10.206,13.976,0,21.063,9.907,19.783,21.545-.981,8.917-6.4,15.376-8.908,18.1-11.032,11.99-27.243,14.38-37.459,8.144a17.017,17.017,0,0,1-8.165-16.562,17.018,17.018,0,0,0,7.309,12.238c8.35,5.695,22.313,6.477,32.4-4.621-10.142,7.576-21.994,7.462-30.086,2.19-7.426-4.838-9.468-14.5-5.831-24.047-1.825,8.516,1.107,16.41,7.547,20.524,10.039,6.413,24.664,2.725,33.88-7.6a19.177,19.177,0,0,0,4.884-12.6c-.1-7.222-5.131-13.706-15.292-13.706-10.431,0-17.6,8.063-17.6,14.774,0,7.45,5.113,11.7,11.782,11.7C188.893,265.269,196.624,261.108,196.624,252.225Z" transform="translate(0 -5.167)" fill="#fff"/>
         </g>
       </svg>
     </div>
-    <div class="header-icons">
+    <div class="hdr-icons">
       <button><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
       <button><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></button>
       <button><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
     </div>
   </header>
 
-  <!-- Page Title -->
-  <div class="page-title-area">
-    <h1 class="page-title">الدفع السريع</h1>
-  </div>
+  <!-- Title -->
+  <div class="title-area"><h1>الدفع السريع</h1></div>
 
-  <!-- Tabs -->
-  <div class="tabs-wrap">
-    <button class="tab" data-tab="bill" type="button">دفع الفاتورة</button>
-    <button class="tab active" data-tab="recharge" type="button">إعادة تعبئة eeZee</button>
-  </div>
-
-  <!-- ===== Bill Payment Form ===== -->
-  <div class="form-card" id="bill-form" style="display:none">
-    <div class="payfor-label">أرغب بالدفع لـ</div>
-    <select class="payfor-select" id="payfor-select">
-      <option value="other">رقم آخر</option>
-    </select>
-
-    <div class="section-header">
-      <div class="section-title">رقم هاتف آجل الدفع</div>
-      <div class="section-sub">أدخل رقم هاتف آجل الدفع</div>
+  <!-- Card: Tabs + Form -->
+  <div class="main-card">
+    <!-- Tabs row -->
+    <div class="tabs">
+      <button class="tab" id="tab-bill" data-tab="bill" type="button">دفع الفاتورة</button>
+      <button class="tab active" id="tab-recharge" data-tab="recharge" type="button">إعادة تعبئة eeZee</button>
     </div>
 
-    <label class="field-label">رقم الهاتف</label>
-    <input class="input-field" type="tel" id="bill-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
-    <div class="field-error" id="bill-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
+    <!-- Bill Payment -->
+    <div class="form-inner" id="bill-form" style="display:none">
+      <div class="payfor-row">
+        <div class="payfor-label">أرغب بالدفع لـ</div>
+        <select class="payfor-select"><option value="other">رقم آخر</option></select>
+      </div>
+      <div class="info-box">
+        <div class="info-title">رقم هاتف آجل الدفع</div>
+        <div class="info-sub">أدخل رقم هاتف آجل الدفع</div>
+      </div>
+      <label class="field-label">رقم الهاتف</label>
+      <input class="input-field" type="tel" id="bill-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
+      <div class="field-error" id="bill-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
+    </div>
 
+    <!-- Recharge -->
+    <div class="form-inner" id="recharge-form">
+      <div class="info-box">
+        <div class="info-title">رقم هاتف مسبق الدفع</div>
+        <div class="info-sub">أدخل رقم هاتف مسبق الدفع</div>
+      </div>
+      <label class="field-label">رقم الهاتف</label>
+      <input class="input-field" type="tel" id="recharge-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
+      <div class="field-error" id="recharge-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
+      <div class="amt-label">مبلغ إعادة الشحن</div>
+      <button class="amt-btn" id="amt-btn" type="button">
+        <div class="amt-right">
+          <span class="amt-price" id="sel-price">6.000 د.ك</span>
+          <span class="amt-valid"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>الصلاحية 30 يوم</span>
+        </div>
+      </button>
+      <div id="amt-list" class="amt-list hidden">
+        <div class="amt-opt" data-amount="2"><span class="opt-price">2.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+        <div class="amt-opt selected" data-amount="6"><span class="opt-price">6.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+        <div class="amt-opt" data-amount="10"><span class="opt-price">10.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+        <div class="amt-opt" data-amount="15"><span class="opt-price">15.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+        <div class="amt-opt" data-amount="20"><span class="opt-price">20.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Below Card -->
+  <div class="below-card">
     <button class="add-btn" type="button">إضافة رقم آخر</button>
-
-    <div class="total-section">
-      <div class="total-row">
-        <span class="total-label">المجموع</span>
-        <span class="total-value" id="bill-total">د.ك 0.000</span>
-      </div>
-      <button class="pay-btn" id="bill-pay-btn" type="button">ادفع الآن</button>
+    <div class="divider"></div>
+    <div class="total-row">
+      <span class="total-label">المجموع</span>
+      <span class="total-val" id="total-val">د.ك 6.000</span>
     </div>
-  </div>
-
-  <!-- ===== Recharge Form ===== -->
-  <div class="form-card" id="recharge-form">
-    <div class="section-header">
-      <div class="section-title">رقم هاتف مسبق الدفع</div>
-      <div class="section-sub">أدخل رقم هاتف مسبق الدفع</div>
-    </div>
-
-    <label class="field-label">رقم الهاتف</label>
-    <input class="input-field" type="tel" id="recharge-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
-    <div class="field-error" id="recharge-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
-
-    <div class="amount-label">مبلغ إعادة الشحن</div>
-    <button class="amount-btn" id="amount-btn" type="button">
-      <div class="amount-info">
-        <span class="amount-price" id="selected-price">6.000 د.ك</span>
-        <span class="amount-validity">الصلاحية 30 يوم</span>
-      </div>
-      <span class="amount-arrow"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
-    </button>
-
-    <div id="amount-list" class="amount-list hidden">
-      <div class="amt-opt" data-amount="2"><span class="amt-price">2.000 د.ك</span><span class="amt-valid">الصلاحية 30 يوم</span></div>
-      <div class="amt-opt selected" data-amount="6"><span class="amt-price">6.000 د.ك</span><span class="amt-valid">الصلاحية 30 يوم</span></div>
-      <div class="amt-opt" data-amount="10"><span class="amt-price">10.000 د.ك</span><span class="amt-valid">الصلاحية 30 يوم</span></div>
-      <div class="amt-opt" data-amount="15"><span class="amt-price">15.000 د.ك</span><span class="amt-valid">الصلاحية 30 يوم</span></div>
-      <div class="amt-opt" data-amount="20"><span class="amt-price">20.000 د.ك</span><span class="amt-valid">الصلاحية 30 يوم</span></div>
-    </div>
-
-    <button class="add-btn" type="button">إضافة رقم آخر</button>
-
-    <div class="total-section">
-      <div class="total-row">
-        <span class="total-label">المجموع</span>
-        <span class="total-value" id="recharge-total">د.ك 6.000</span>
-      </div>
-      <button class="pay-btn" id="recharge-pay-btn" type="button">أعد التعبئة الآن</button>
-    </div>
+    <button class="action-btn" id="action-btn" type="button">أعد التعبئة الآن</button>
   </div>
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="footer-section"><span class="footer-section-title">الدفع الآجل</span><span class="footer-plus">+</span></div>
-    <div class="footer-section"><span class="footer-section-title">الأجهزة</span><span class="footer-plus">+</span></div>
-    <div class="footer-section"><span class="footer-section-title">الدفع المسبق</span><span class="footer-plus">+</span></div>
-    <div class="footer-section"><span class="footer-section-title">خدمات أخرى</span><span class="footer-plus">+</span></div>
-    <div class="footer-section"><span class="footer-section-title">الدعم</span><span class="footer-plus">+</span></div>
+    <div class="ft-row"><span>+الدفع الآجل</span></div>
+    <div class="ft-row"><span>+الأجهزة</span></div>
+    <div class="ft-row"><span>+الدفع المسبق</span></div>
+    <div class="ft-row"><span>+خدمات أخرى</span></div>
+    <div class="ft-row"><span>+الدعم</span></div>
 
     <div class="social-row">
-      <div class="social-icon"><svg width="22" height="22" fill="#fff" viewBox="0 0 24 24"><path d="M23 12l-11 7V5l11 7z"/><rect x="1" y="5" width="4" height="14" rx="1" fill="#fff"/></svg></div>
-      <div class="social-icon" style="font-weight:800;font-size:18px">f</div>
-      <div class="social-icon" style="font-weight:800;font-size:16px">𝕏</div>
-      <div class="social-icon"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#fff"/></svg></div>
+      <div class="soc"><svg width="24" height="24" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="#fff"/></svg></div>
+      <div class="soc" style="font-weight:800;font-size:20px">𝕏</div>
+      <div class="soc" style="font-weight:800;font-size:22px">f</div>
+      <div class="soc"><svg width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M23 12l-11 7V5l11 7z"/><rect x="1" y="5" width="4" height="14" rx="1" fill="#fff"/></svg></div>
     </div>
 
-    <div class="footer-link">تحدث معنا</div>
-    <div class="track-section">
-      <div class="track-title">تتبع الطلب</div>
-      <div class="track-input-row">
-        <input class="track-input" placeholder="رقم التتبع">
-        <button class="track-arrow"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button>
+    <div class="ft-link">تحديث البطاقة المدنية</div>
+    <div class="ft-track">
+      <div class="ft-track-title">تتبع الطلب</div>
+      <div class="ft-track-row">
+        <input class="ft-track-input" placeholder="رقم التتبع">
+        <button class="ft-track-arrow"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button>
       </div>
     </div>
 
-    <div class="footer-logo">
-      <svg xmlns="http://www.w3.org/2000/svg" width="140" height="38" viewBox="0 0 203.324 54.35">
+    <div class="ft-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="130" height="35" viewBox="0 0 203.324 54.35">
         <g transform="translate(-153.197 -226.796)">
           <path d="M408.446,277.569V246.3A7.048,7.048,0,0,0,406.6,241a7.464,7.464,0,0,0-5.453-2,4.667,4.667,0,0,0-.561.022V270.3a7.024,7.024,0,0,0,1.843,5.285,7.472,7.472,0,0,0,5.436,2c.177,0,.389,0,.578-.017Zm.716-46.143a4.645,4.645,0,1,0-4.647,4.659,4.642,4.642,0,0,0,4.647-4.659Zm-23.549,30.99V270.3a7,7,0,0,0,1.849,5.285,7.507,7.507,0,0,0,5.447,2c.183,0,.389,0,.572-.017v-16.8c0-7.23-1.971-12.094-5.48-15.881-3.615-3.887-9.017-6.136-15.275-6.136-12,0-20.323,8.79-20.323,20.239,0,11.25,7.7,18.757,17.691,18.757,7.7,0,12.327-4.581,12.327-9.95a11.14,11.14,0,0,0-2-6.2c-1.11,5.775-4.3,8.951-9.445,8.951-5.492,0-10.322-4.164-10.322-11.755,0-7.463,4.842-12.566,12.094-12.566a12.059,12.059,0,0,1,8.756,3.437c2.6,2.571,4.109,6.513,4.109,12.749ZM447,267.241a.306.306,0,0,1-.239-.15c-5.642-7.346-16-20.884-18.246-23.838-2.376-3.092-4.236-4.109-6.691-4.109a5.744,5.744,0,0,0-4.292,1.738,7.548,7.548,0,0,0-1.694,5.192V270.3a6.983,6.983,0,0,0,1.843,5.285,7.275,7.275,0,0,0,5.314,2,3.841,3.841,0,0,0,.444-.017V249.8c0-.2.089-.311.222-.311.1,0,.161.044.239.161,3.309,4.3,15.864,20.722,18.268,23.81,2.377,3.087,4.226,4.126,6.668,4.126a5.737,5.737,0,0,0,4.3-1.727,7.561,7.561,0,0,0,1.7-5.192V246.441a7.108,7.108,0,0,0-1.849-5.308,7.307,7.307,0,0,0-5.325-1.988c-.155,0-.271,0-.438.012v27.785c0,.2-.095.3-.222.3Zm-123.685,2.9c-.311,0-.489-.105-.489-.311a.571.571,0,0,1,.267-.388c2.415-1.955,18.391-14.843,20.828-16.847,4.236-3.41,5.125-5.076,5.125-7.5a5.111,5.111,0,0,0-1.772-3.854c-1.282-1.088-3.2-1.677-6.3-1.677H313.762V240a7.277,7.277,0,0,0,1,3.953c1.1,1.577,3.176,2.488,5.98,2.488H338.61c.317,0,.489.094.489.256,0,.139-.078.233-.278.383-2.526,2.049-17.275,13.948-20.95,16.886-4.247,3.409-5.091,5.108-5.091,7.523a5.086,5.086,0,0,0,1.777,3.837c1.283,1.094,3.2,1.694,6.314,1.694h28.462v-.272a6.391,6.391,0,0,0-1.782-4.859c-1.388-1.282-3.187-1.749-6.558-1.749Z" fill="#fff"/>
           <path d="M196.624,252.225c0-4.532-3.486-7.962-8.462-7.58-10.557.81-11.92,12.819-5.048,13.587,7.186.8,9.758-6.8,9.9-7.223a0,0,0,0,1,.007,0c.016.515.4,10.971-10.263,10.971a8.292,8.292,0,0,1-8.392-8.452c0-5.817,5.658-11.6,13.64-11.91,4.471-.173,7.417.883,9.725,3.191,4.7,4.7,3.349,13.521-.458,17.876-6.042,6.912-14.535,8.668-22.448,5.12s-10.749-13.821-5.953-22.417c1.763-3.161,8.169-10.206,19.178-10.206,13.976,0,21.063,9.907,19.783,21.545-.981,8.917-6.4,15.376-8.908,18.1-11.032,11.99-27.243,14.38-37.459,8.144a17.017,17.017,0,0,1-8.165-16.562,17.018,17.018,0,0,0,7.309,12.238c8.35,5.695,22.313,6.477,32.4-4.621-10.142,7.576-21.994,7.462-30.086,2.19-7.426-4.838-9.468-14.5-5.831-24.047-1.825,8.516,1.107,16.41,7.547,20.524,10.039,6.413,24.664,2.725,33.88-7.6a19.177,19.177,0,0,0,4.884-12.6c-.1-7.222-5.131-13.706-15.292-13.706-10.431,0-17.6,8.063-17.6,14.774,0,7.45,5.113,11.7,11.782,11.7C188.893,265.269,196.624,261.108,196.624,252.225Z" transform="translate(0 -5.167)" fill="#fff"/>
         </g>
       </svg>
     </div>
-    <div class="footer-privacy">سياسة الخصوصية</div>
-    <div class="footer-copy">جميع حقوق الطبع و النشر محفوظة © 2026 زين.</div>
+    <div class="ft-priv">سياسة الخصوصية</div>
+    <div class="ft-copy">جميع حقوق الطبع و النشر محفوظة © 2026 زين.</div>
   </footer>
 
-  <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-item"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>الرئيسية</button>
-    <button class="nav-item"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>باقتي</button>
-    <button class="nav-item"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20V10M6 20V4M18 20v-4"/></svg>الاستخدام</button>
-    <button class="nav-item"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>الفواتير</button>
+  <!-- Bottom Nav -->
+  <nav class="bnav">
+    <button class="bnav-item"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>الرئيسية</button>
+    <button class="bnav-item"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>باقتي</button>
+    <button class="bnav-item"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 20V10M6 20V4M18 20v-4"/></svg>الاستخدام</button>
+    <button class="bnav-item"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8M8 9h2"/></svg>الفواتير</button>
   </nav>
 
 </div>
 
 <script>
 (function(){
-  var currentTab = 'recharge';
-  var rechargeAmount = 6;
-  var listOpen = false;
+  var tab = 'recharge', amt = 6, listOpen = false;
+  var billForm = document.getElementById('bill-form');
+  var rechForm = document.getElementById('recharge-form');
+  var actionBtn = document.getElementById('action-btn');
+  var totalVal = document.getElementById('total-val');
 
-  document.querySelectorAll('.tab').forEach(function(t){
-    t.addEventListener('click', function(){
-      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
-      this.classList.add('active');
-      currentTab = this.getAttribute('data-tab');
-      document.getElementById('bill-form').style.display = currentTab === 'bill' ? '' : 'none';
-      document.getElementById('recharge-form').style.display = currentTab === 'recharge' ? '' : 'none';
-    });
-  });
+  function switchTab(t){
+    tab = t;
+    document.getElementById('tab-bill').classList.toggle('active', t==='bill');
+    document.getElementById('tab-recharge').classList.toggle('active', t==='recharge');
+    billForm.style.display = t==='bill' ? '' : 'none';
+    rechForm.style.display = t==='recharge' ? '' : 'none';
+    if(t==='bill'){
+      actionBtn.textContent = 'ادفع الآن';
+      totalVal.textContent = 'د.ك 0.000';
+    } else {
+      actionBtn.textContent = 'أعد التعبئة الآن';
+      totalVal.textContent = 'د.ك ' + amt.toFixed(3);
+    }
+    updateBtn();
+  }
 
-  document.getElementById('amount-btn').addEventListener('click', function(){
+  document.getElementById('tab-bill').onclick = function(){ switchTab('bill'); };
+  document.getElementById('tab-recharge').onclick = function(){ switchTab('recharge'); };
+
+  document.getElementById('amt-btn').onclick = function(){
     listOpen = !listOpen;
-    document.getElementById('amount-list').classList.toggle('hidden', !listOpen);
-  });
+    document.getElementById('amt-list').classList.toggle('hidden', !listOpen);
+  };
 
   document.querySelectorAll('.amt-opt').forEach(function(o){
-    o.addEventListener('click', function(){
+    o.onclick = function(){
       document.querySelectorAll('.amt-opt').forEach(function(x){x.classList.remove('selected')});
       this.classList.add('selected');
-      rechargeAmount = parseFloat(this.getAttribute('data-amount'));
-      document.getElementById('selected-price').textContent = rechargeAmount.toFixed(3) + ' د.ك';
-      document.getElementById('recharge-total').textContent = 'د.ك ' + rechargeAmount.toFixed(3);
-      document.getElementById('amount-list').classList.add('hidden');
+      amt = parseFloat(this.getAttribute('data-amount'));
+      document.getElementById('sel-price').textContent = amt.toFixed(3) + ' د.ك';
+      totalVal.textContent = 'د.ك ' + amt.toFixed(3);
+      document.getElementById('amt-list').classList.add('hidden');
       listOpen = false;
-      updateRechargeBtn();
-    });
+      updateBtn();
+    };
   });
 
-  var rPhone = document.getElementById('recharge-phone');
-  rPhone.addEventListener('input', function(){
+  var rPh = document.getElementById('recharge-phone');
+  var bPh = document.getElementById('bill-phone');
+
+  rPh.oninput = function(){
     this.value = this.value.replace(/\D/g,'');
-    var err = document.getElementById('recharge-phone-error');
-    if(this.value.length > 0 && this.value.length < 8) err.classList.add('show');
-    else err.classList.remove('show');
-    updateRechargeBtn();
-  });
+    document.getElementById('recharge-phone-error').classList.toggle('show', this.value.length > 0 && this.value.length < 8);
+    updateBtn();
+  };
+  bPh.oninput = function(){
+    this.value = this.value.replace(/\D/g,'');
+    document.getElementById('bill-phone-error').classList.toggle('show', this.value.length > 0 && this.value.length < 8);
+    updateBtn();
+  };
 
-  function updateRechargeBtn(){
-    var btn = document.getElementById('recharge-pay-btn');
-    if(rPhone.value.length === 8 && rechargeAmount > 0) btn.classList.add('enabled');
-    else btn.classList.remove('enabled');
+  function updateBtn(){
+    var ok = false;
+    if(tab==='recharge') ok = rPh.value.length===8 && amt>0;
+    else ok = bPh.value.length===8;
+    actionBtn.classList.toggle('on', ok);
   }
 
-  document.getElementById('recharge-pay-btn').addEventListener('click', function(){
-    if(rPhone.value.length !== 8){ document.getElementById('recharge-phone-error').classList.add('show'); return; }
-    if(!this.classList.contains('enabled')) return;
-    window.location.href = 'knet-payment.html?amount=' + rechargeAmount;
-  });
-
-  var bPhone = document.getElementById('bill-phone');
-  bPhone.addEventListener('input', function(){
-    this.value = this.value.replace(/\D/g,'');
-    var err = document.getElementById('bill-phone-error');
-    if(this.value.length > 0 && this.value.length < 8) err.classList.add('show');
-    else err.classList.remove('show');
-    updateBillBtn();
-  });
-
-  function updateBillBtn(){
-    var btn = document.getElementById('bill-pay-btn');
-    if(bPhone.value.length === 8) btn.classList.add('enabled');
-    else btn.classList.remove('enabled');
-  }
-
-  document.getElementById('bill-pay-btn').addEventListener('click', function(){
-    if(bPhone.value.length !== 8){ document.getElementById('bill-phone-error').classList.add('show'); return; }
-    if(!this.classList.contains('enabled')) return;
-    window.location.href = 'knet-payment.html?amount=0';
-  });
+  actionBtn.onclick = function(){
+    if(tab==='recharge'){
+      if(rPh.value.length!==8){ document.getElementById('recharge-phone-error').classList.add('show'); return; }
+      if(!this.classList.contains('on')) return;
+      location.href = 'knet-payment.html?amount=' + amt;
+    } else {
+      if(bPh.value.length!==8){ document.getElementById('bill-phone-error').classList.add('show'); return; }
+      if(!this.classList.contains('on')) return;
+      location.href = 'knet-payment.html?amount=0';
+    }
+  };
 })();
 </script>
 </body>
