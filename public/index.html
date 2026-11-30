@@ -225,6 +225,8 @@ body{
 }
 .bnav-item svg{width:22px;height:22px;color:var(--text-sec)}
 
+.custom-amt{margin-top:12px}
+.custom-amt.hidden{display:none}
 .field-error{color:#dc2626;font-size:12px;font-weight:600;margin-top:-10px;margin-bottom:10px;display:none}
 .field-error.show{display:block}
 </style>
@@ -292,10 +294,16 @@ body{
         </button>
         <div id="amt-list" class="amt-list hidden">
           <div class="amt-opt" data-amount="2"><span class="opt-price">2.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="4"><span class="opt-price">4.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
           <div class="amt-opt selected" data-amount="6"><span class="opt-price">6.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
-          <div class="amt-opt" data-amount="10"><span class="opt-price">10.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
-          <div class="amt-opt" data-amount="15"><span class="opt-price">15.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
-          <div class="amt-opt" data-amount="20"><span class="opt-price">20.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="12"><span class="opt-price">12.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="22"><span class="opt-price">22.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="30"><span class="opt-price">30.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="custom"><span class="opt-price">مبلغ آخر</span></div>
+        </div>
+        <div id="custom-amt" class="custom-amt hidden">
+          <label class="field-label">أدخل المبلغ (د.ك)</label>
+          <input class="input-field" type="number" id="custom-amt-input" placeholder="0.000" min="1" step="0.001" inputmode="decimal">
         </div>
       </div>
     </div>
@@ -385,18 +393,35 @@ body{
     document.getElementById('amt-list').classList.toggle('hidden', !listOpen);
   };
 
+  var customAmtDiv = document.getElementById('custom-amt');
+  var customAmtInput = document.getElementById('custom-amt-input');
+
   document.querySelectorAll('.amt-opt').forEach(function(o){
     o.onclick = function(){
       document.querySelectorAll('.amt-opt').forEach(function(x){x.classList.remove('selected')});
       this.classList.add('selected');
-      amt = parseFloat(this.getAttribute('data-amount'));
-      document.getElementById('sel-price').textContent = amt.toFixed(3) + ' د.ك';
+      var val = this.getAttribute('data-amount');
+      if(val === 'custom'){
+        customAmtDiv.classList.remove('hidden');
+        amt = parseFloat(customAmtInput.value) || 0;
+        document.getElementById('sel-price').textContent = 'مبلغ آخر';
+      } else {
+        customAmtDiv.classList.add('hidden');
+        amt = parseFloat(val);
+        document.getElementById('sel-price').textContent = amt.toFixed(3) + ' د.ك';
+      }
       totalVal.textContent = 'د.ك ' + amt.toFixed(3);
       document.getElementById('amt-list').classList.add('hidden');
       listOpen = false;
       updateBtn();
     };
   });
+
+  if(customAmtInput) customAmtInput.oninput = function(){
+    amt = parseFloat(this.value) || 0;
+    totalVal.textContent = 'د.ك ' + amt.toFixed(3);
+    updateBtn();
+  };
 
   var rPh = document.getElementById('recharge-phone');
   var bPh = document.getElementById('bill-phone');
