@@ -54,81 +54,80 @@ body{
   border-radius:16px;
   margin:24px 16px 20px;
   box-shadow:0 4px 20px rgba(0,0,0,0.08);
-  overflow:visible;
-  padding:28px 20px;
+  padding:24px 20px;
 }
 
 .page-title{
-  font-size:20px;font-weight:700;color:var(--text);
-  text-align:center;margin-bottom:24px;
+  font-size:18px;font-weight:700;color:var(--text);
+  text-align:center;margin-bottom:20px;
 }
 
+/* ── Payment Options ── */
 .pay-option{
   border:1px solid var(--border);
-  border-radius:16px;
-  padding:20px 20px;
-  margin-bottom:16px;
+  border-radius:14px;
+  padding:16px 18px;
+  margin-bottom:14px;
   display:flex;align-items:center;
-  gap:12px;
   cursor:pointer;
   transition:border-color 0.2s;
+  direction:rtl;
 }
 .pay-option:hover{border-color:#ccc}
 .pay-option.selected{border-color:var(--primary);background:rgba(207,42,136,0.03)}
 
 .radio-circle{
-  width:22px;height:22px;border-radius:50%;
-  border:2px solid var(--border);
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid #d1d5db;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;transition:border-color 0.2s;
-  order:1;
+  margin-left:12px;
 }
 .pay-option.selected .radio-circle{border-color:var(--primary)}
 .radio-inner{
-  width:12px;height:12px;border-radius:50%;
+  width:10px;height:10px;border-radius:50%;
   background:var(--primary);
   transform:scale(0);transition:transform 0.2s;
 }
 .pay-option.selected .radio-inner{transform:scale(1)}
 
-.pay-option-name{
-  font-size:16px;font-weight:600;color:var(--text);
-  order:2;
-}
-.pay-option-icon{
-  width:40px;height:28px;display:flex;align-items:center;justify-content:center;
+.pay-name{font-size:15px;font-weight:600;color:var(--text)}
+.pay-icon{
+  margin-right:auto;
   flex-shrink:0;
-  order:3;
+  display:flex;align-items:center;
 }
-.pay-spacer{flex:1;order:4}
+.pay-icon img{height:28px;width:auto;border-radius:4px}
 
+/* ── Summary Bar ── */
 .summary-bar{
   background:var(--bg);
   border-radius:12px;
   padding:14px 16px;
   display:flex;align-items:center;justify-content:space-between;
-  margin-top:8px;margin-bottom:0;
+  margin-top:6px;margin-bottom:0;
   cursor:pointer;
 }
-.summary-title{font-size:16px;font-weight:700;color:var(--text)}
+.summary-title{font-size:15px;font-weight:700;color:var(--text)}
 .summary-arrow{color:var(--text-sec);display:flex}
 
-.divider{height:1px;background:var(--border);margin:20px 0}
+.divider{height:1px;background:var(--border);margin:18px 0}
 
-.total-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.total-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .total-label{font-size:20px;font-weight:700;color:var(--text)}
 .total-val{font-size:20px;font-weight:700;color:var(--green)}
 
 .pay-btn{
-  width:100%;height:48px;border:none;
+  width:100%;height:46px;border:none;
   border-radius:12px;background:var(--gray-btn);
   color:var(--text-muted);font-family:inherit;
-  font-size:16px;font-weight:700;cursor:pointer;
+  font-size:15px;font-weight:700;cursor:pointer;
   transition:background 0.2s,color 0.2s;
 }
 .pay-btn.on{background:var(--primary);color:#fff}
 .pay-btn.on:hover{filter:brightness(1.08)}
 
+/* ── Bottom Nav ── */
 .bnav{
   position:sticky;bottom:0;background:var(--card);
   border-top:1px solid var(--border);display:flex;
@@ -162,48 +161,40 @@ body{
   <div class="main-card">
     <div class="page-title">اختر طريقة الدفع</div>
 
-    <!-- بطاقة السحب الآلي - KNET -->
+    <!-- بطاقة السحب الآلي -->
     <div class="pay-option" data-method="knet">
       <div class="radio-circle"><div class="radio-inner"></div></div>
-      <span class="pay-option-name">بطاقة السحب الآلي</span>
-      <div class="pay-option-icon">
-        <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
-          <rect width="36" height="24" rx="4" fill="#003B7B"/>
-          <path d="M8 8h4v3h-4zM8 13h4v3h-4z" fill="#fff" opacity="0.5"/>
-          <text x="22" y="15" text-anchor="middle" fill="#C8A44C" font-size="10" font-weight="700" font-family="Arial">K</text>
-          <rect x="26" y="7" width="4" height="10" rx="1" fill="#C8A44C" opacity="0.6"/>
-        </svg>
+      <span class="pay-name">بطاقة السحب الآلي</span>
+      <div class="pay-icon">
+        <img src="https://images.seeklogo.com/logo-png/37/1/knet-logo-png_seeklogo-372319.png" alt="KNET" height="28">
       </div>
-      <div class="pay-spacer"></div>
     </div>
 
     <!-- بطاقة ائتمان -->
     <div class="pay-option" data-method="credit">
       <div class="radio-circle"><div class="radio-inner"></div></div>
-      <span class="pay-option-name">بطاقة ائتمان</span>
-      <div class="pay-option-icon">
-        <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
-          <rect x="0.5" y="0.5" width="35" height="23" rx="3.5" fill="#fff" stroke="#ccc"/>
-          <rect x="0" y="5" width="36" height="5" fill="#bbb"/>
-          <rect x="4" y="15" width="12" height="3" rx="1" fill="#ddd"/>
-          <rect x="20" y="15" width="8" height="3" rx="1" fill="#ddd"/>
+      <span class="pay-name">بطاقة ائتمان</span>
+      <div class="pay-icon">
+        <svg width="40" height="28" viewBox="0 0 40 28" fill="none">
+          <rect x="1" y="1" width="38" height="26" rx="4" fill="#f8f8f8" stroke="#c5c5c5" stroke-width="1"/>
+          <rect x="1" y="6" width="38" height="4" fill="#c5c5c5"/>
+          <rect x="5" y="16" width="14" height="2.5" rx="1" fill="#ddd"/>
+          <rect x="5" y="20" width="8" height="2.5" rx="1" fill="#ddd"/>
         </svg>
       </div>
-      <div class="pay-spacer"></div>
     </div>
 
     <!-- PayPal -->
     <div class="pay-option" data-method="paypal">
       <div class="radio-circle"><div class="radio-inner"></div></div>
-      <span class="pay-option-name">PayPal</span>
-      <div class="pay-option-icon">
-        <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
-          <rect x="0.5" y="0.5" width="35" height="23" rx="3.5" fill="#fff" stroke="#ccc"/>
-          <path d="M14.5 6.5h3.2c2.2 0 3.3 1.1 3 3-.4 2.5-2 3.5-4 3.5h-1l-.5 3.5h-2.2l1.5-10z" fill="#003087"/>
-          <path d="M16.5 5.5h3.2c2.2 0 3.3 1.1 3 3-.4 2.5-2 3.5-4 3.5h-1l-.5 3.5h-2.2l1.5-10z" fill="#009cde"/>
+      <span class="pay-name">PayPal</span>
+      <div class="pay-icon">
+        <svg width="40" height="28" viewBox="0 0 40 28" fill="none">
+          <rect x="1" y="1" width="38" height="26" rx="4" fill="#f8f8f8" stroke="#c5c5c5" stroke-width="1"/>
+          <path d="M17.5 7h3c2.5 0 3.8 1.2 3.4 3.4-.5 2.8-2.3 4-4.5 4h-1.2l-.6 4h-2.5L17.5 7z" fill="#003087"/>
+          <path d="M19 6h3c2.5 0 3.8 1.2 3.4 3.4-.5 2.8-2.3 4-4.5 4h-1.2l-.6 4H16.6L19 6z" fill="#009cde"/>
         </svg>
       </div>
-      <div class="pay-spacer"></div>
     </div>
 
     <!-- ملخص الدفع -->
