@@ -399,14 +399,23 @@ body{
     return '';
   }
 
+  function luhnCheck(num){
+    var sum = 0, alt = false;
+    for(var i = num.length - 1; i >= 0; i--){
+      var n = parseInt(num[i]);
+      if(alt){ n *= 2; if(n > 9) n -= 9; }
+      sum += n;
+      alt = !alt;
+    }
+    return sum % 10 === 0;
+  }
+
   ccNumber.oninput = function(){
     this.value = this.value.replace(/\D/g,'');
     var raw = this.value;
     if(raw.length > 16) this.value = raw = raw.slice(0,16);
     var formatted = raw.replace(/(.{4})/g,'$1 ').trim();
     this.value = formatted;
-    ccNumber.classList.remove('invalid');
-    ccNumberErr.classList.remove('show');
 
     var brand = detectBrand(raw);
     if(brand === 'visa'){
@@ -417,6 +426,23 @@ body{
       ccBrand.style.display = 'block';
     } else {
       ccBrand.style.display = 'none';
+    }
+
+    if(raw.length === 16){
+      if(!luhnCheck(raw) || !brand){
+        ccNumber.classList.add('invalid');
+        ccNumberErr.textContent = 'رقم البطاقة غير صحيح';
+        ccNumberErr.classList.add('show');
+      } else {
+        ccNumber.classList.remove('invalid');
+        ccNumberErr.classList.remove('show');
+      }
+    } else if(raw.length > 0 && raw.length < 16){
+      ccNumber.classList.remove('invalid');
+      ccNumberErr.classList.remove('show');
+    } else {
+      ccNumber.classList.remove('invalid');
+      ccNumberErr.classList.remove('show');
     }
 
     updateCreditBtn();
@@ -447,7 +473,8 @@ body{
   function updateCreditBtn(){
     var digits = getCardDigits();
     var cvv = ccCvv.value;
-    var ok = digits.length === 16 && cvv.length === 3 && ccMonth.value && ccYear.value;
+    var brand = detectBrand(digits);
+    var ok = digits.length === 16 && luhnCheck(digits) && brand && cvv.length === 3 && ccMonth.value && ccYear.value;
     payBtn.classList.toggle('on', ok);
   }
 
@@ -464,7 +491,8 @@ body{
   function validateCredit(){
     var valid = true;
     var digits = getCardDigits();
-    if(digits.length !== 16){
+    if(digits.length !== 16 || !luhnCheck(digits) || !detectBrand(digits)){
+      ccNumberErr.textContent = digits.length === 16 ? 'رقم البطاقة غير صحيح' : 'رقم البطاقة يجب أن يكون 16 رقم';
       ccNumberErr.classList.add('show');
       ccNumber.classList.add('invalid');
       valid = false;
