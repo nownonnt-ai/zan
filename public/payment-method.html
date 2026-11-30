@@ -127,6 +127,35 @@ body{
 .pay-btn.on{background:var(--primary);color:#fff}
 .pay-btn.on:hover{filter:brightness(1.08)}
 
+/* ── Credit Card Form ── */
+.cc-form{display:none;padding:4px 0 14px}
+.cc-form.show{display:block}
+.cc-label{font-size:14px;font-weight:600;color:var(--text);text-align:right;margin-bottom:6px}
+.cc-label .req{color:var(--primary)}
+.cc-input{
+  width:100%;height:44px;padding:8px 14px;
+  border:1px solid var(--border);border-radius:10px;
+  font-family:inherit;font-size:15px;color:var(--text);
+  background:var(--card);outline:none;text-align:right;
+  margin-bottom:14px;
+}
+.cc-input::placeholder{color:var(--text-muted)}
+.cc-input:focus{border-color:var(--primary);box-shadow:0 0 0 2px rgba(207,42,136,0.08)}
+.cc-row{display:flex;gap:12px;margin-bottom:14px}
+.cc-col{flex:1}
+.cc-col .cc-label{margin-bottom:6px}
+.cc-select{
+  width:100%;height:44px;padding:8px 14px;
+  border:1px solid var(--border);border-radius:10px;
+  font-family:inherit;font-size:15px;color:var(--text-muted);
+  background:var(--card);outline:none;text-align:right;
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:left 12px center;
+}
+.cc-select:focus{border-color:var(--primary)}
+
 /* ── Bottom Nav ── */
 .bnav{
   position:sticky;bottom:0;background:var(--card);
@@ -184,6 +213,32 @@ body{
       </div>
     </div>
 
+    <!-- Credit Card Form (hidden by default) -->
+    <div class="cc-form" id="cc-form">
+      <div class="cc-label">رقم البطاقة <span class="req">*</span></div>
+      <input class="cc-input" type="tel" id="cc-number" placeholder="رقم البطاقة" maxlength="19" inputmode="numeric">
+
+      <div class="cc-row">
+        <div class="cc-col">
+          <div class="cc-label">سنة الانتهاء <span class="req">*</span></div>
+          <select class="cc-select" id="cc-year">
+            <option value="" disabled selected>YYYY</option>
+            <option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option><option>2032</option><option>2033</option><option>2034</option><option>2035</option>
+          </select>
+        </div>
+        <div class="cc-col">
+          <div class="cc-label">شهر الانتهاء <span class="req">*</span></div>
+          <select class="cc-select" id="cc-month">
+            <option value="" disabled selected>MM</option>
+            <option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cc-label">CVV <span class="req">*</span></div>
+      <input class="cc-input" type="tel" id="cc-cvv" placeholder="CVV" maxlength="4" inputmode="numeric">
+    </div>
+
     <!-- PayPal -->
     <div class="pay-option" data-method="paypal">
       <div class="radio-circle"><div class="radio-inner"></div></div>
@@ -234,12 +289,19 @@ body{
 
   var payBtn = document.getElementById('pay-btn');
 
+  var ccForm = document.getElementById('cc-form');
+
   document.querySelectorAll('.pay-option').forEach(function(opt){
     opt.onclick = function(){
       document.querySelectorAll('.pay-option').forEach(function(x){x.classList.remove('selected')});
       this.classList.add('selected');
       method = this.getAttribute('data-method');
-      payBtn.classList.add('on');
+      if(method === 'credit'){
+        ccForm.classList.add('show');
+      } else {
+        ccForm.classList.remove('show');
+        payBtn.classList.add('on');
+      }
     };
   });
 
