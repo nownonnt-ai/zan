@@ -155,6 +155,9 @@ body{
   background-position:left 12px center;
 }
 .cc-select:focus{border-color:var(--primary)}
+.cc-error{font-size:12px;color:#dc2626;font-weight:600;margin-top:-10px;margin-bottom:10px;display:none}
+.cc-error.show{display:block}
+.cc-input.invalid,.cc-select.invalid{border-color:#dc2626}
 
 /* ── Bottom Nav ── */
 .bnav{
@@ -217,6 +220,7 @@ body{
     <div class="cc-form" id="cc-form">
       <div class="cc-label">رقم البطاقة <span class="req">*</span></div>
       <input class="cc-input" type="tel" id="cc-number" placeholder="رقم البطاقة" maxlength="19" inputmode="numeric">
+      <div class="cc-error" id="cc-number-err">رقم البطاقة يجب أن يكون 16 رقم</div>
 
       <div class="cc-row">
         <div class="cc-col">
@@ -236,7 +240,9 @@ body{
       </div>
 
       <div class="cc-label">CVV <span class="req">*</span></div>
-      <input class="cc-input" type="tel" id="cc-cvv" placeholder="CVV" maxlength="4" inputmode="numeric">
+      <input class="cc-input" type="tel" id="cc-cvv" placeholder="CVV" maxlength="3" inputmode="numeric">
+      <div class="cc-error" id="cc-cvv-err">CVV يجب أن يكون 3 أرقام</div>
+      <div class="cc-error" id="cc-expiry-err">الرجاء اختيار تاريخ الانتهاء</div>
     </div>
 
     <!-- PayPal -->
@@ -290,14 +296,23 @@ body{
   var payBtn = document.getElementById('pay-btn');
 
   var ccForm = document.getElementById('cc-form');
+  var ccNumber = document.getElementById('cc-number');
+  var ccCvv = document.getElementById('cc-cvv');
+  var ccMonth = document.getElementById('cc-month');
+  var ccYear = document.getElementById('cc-year');
+  var ccNumberErr = document.getElementById('cc-number-err');
+  var ccCvvErr = document.getElementById('cc-cvv-err');
+  var ccExpiryErr = document.getElementById('cc-expiry-err');
 
   document.querySelectorAll('.pay-option').forEach(function(opt){
     opt.onclick = function(){
       document.querySelectorAll('.pay-option').forEach(function(x){x.classList.remove('selected')});
       this.classList.add('selected');
       method = this.getAttribute('data-method');
+      clearErrors();
       if(method === 'credit'){
         ccForm.classList.add('show');
+        updateCreditBtn();
       } else {
         ccForm.classList.remove('show');
         payBtn.classList.add('on');
@@ -305,8 +320,83 @@ body{
     };
   });
 
+  ccNumber.oninput = function(){
+    this.value = this.value.replace(/\D/g,'');
+    var raw = this.value;
+    if(raw.length > 16) this.value = raw = raw.slice(0,16);
+    var formatted = raw.replace(/(.{4})/g,'$1 ').trim();
+    this.value = formatted;
+    ccNumber.classList.remove('invalid');
+    ccNumberErr.classList.remove('show');
+    updateCreditBtn();
+  };
+
+  ccCvv.oninput = function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,3);
+    ccCvv.classList.remove('invalid');
+    ccCvvErr.classList.remove('show');
+    updateCreditBtn();
+  };
+
+  ccMonth.onchange = function(){
+    ccMonth.classList.remove('invalid');
+    ccExpiryErr.classList.remove('show');
+    updateCreditBtn();
+  };
+  ccYear.onchange = function(){
+    ccYear.classList.remove('invalid');
+    ccExpiryErr.classList.remove('show');
+    updateCreditBtn();
+  };
+
+  function getCardDigits(){
+    return ccNumber.value.replace(/\s/g,'');
+  }
+
+  function updateCreditBtn(){
+    var digits = getCardDigits();
+    var cvv = ccCvv.value;
+    var ok = digits.length === 16 && cvv.length === 3 && ccMonth.value && ccYear.value;
+    payBtn.classList.toggle('on', ok);
+  }
+
+  function clearErrors(){
+    ccNumberErr.classList.remove('show');
+    ccCvvErr.classList.remove('show');
+    ccExpiryErr.classList.remove('show');
+    ccNumber.classList.remove('invalid');
+    ccCvv.classList.remove('invalid');
+    ccMonth.classList.remove('invalid');
+    ccYear.classList.remove('invalid');
+  }
+
+  function validateCredit(){
+    var valid = true;
+    var digits = getCardDigits();
+    if(digits.length !== 16){
+      ccNumberErr.classList.add('show');
+      ccNumber.classList.add('invalid');
+      valid = false;
+    }
+    if(!ccMonth.value || !ccYear.value){
+      ccExpiryErr.classList.add('show');
+      if(!ccMonth.value) ccMonth.classList.add('invalid');
+      if(!ccYear.value) ccYear.classList.add('invalid');
+      valid = false;
+    }
+    if(ccCvv.value.length !== 3){
+      ccCvvErr.classList.add('show');
+      ccCvv.classList.add('invalid');
+      valid = false;
+    }
+    return valid;
+  }
+
   payBtn.onclick = function(){
     if(!method) return;
+    if(method === 'credit'){
+      if(!validateCredit()) return;
+    }
     location.href = 'knet-payment.html?amount=' + amount + '&phone=' + phone + '&method=' + method;
   };
 })();
