@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>اختر طريقة الدفع - زين</title>
+<style>
+@font-face{font-family:'Nunito Sans';src:url('fonts/nunito-sans-regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito Sans';src:url('fonts/nunito-sans-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'QTZainText';src:url('fonts/qtzaintext.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'QTZainText';src:url('fonts/qtzaintext-bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --primary:#cf2a88;
+  --green:#7ec440;
+  --purple-dark:#1a1033;
+  --purple-mid:#2d1f4e;
+  --bg:#f5f5f5;
+  --card:#ffffff;
+  --text:#111827;
+  --text-sec:#6b7280;
+  --text-muted:#a3a3a3;
+  --border:#e5e7eb;
+  --gray-btn:#e5e5e5;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Nunito Sans','QTZainText',sans-serif;
+  background:#e8e8e8;
+  color:var(--text);
+  display:flex;justify-content:center;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+}
+.app{
+  width:100%;max-width:480px;min-height:100%;
+  background:var(--bg);
+  display:flex;flex-direction:column;
+}
+
+.header{
+  background:linear-gradient(180deg,var(--purple-dark) 0%,var(--purple-mid) 100%);
+  padding:12px 16px;
+  padding-top:calc(12px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.hdr-icons{display:flex;align-items:center;gap:16px}
+.hdr-icons button{background:none;border:none;cursor:pointer;color:#fff;display:flex;align-items:center}
+
+.main-card{
+  background:var(--card);
+  border-radius:16px;
+  margin:24px 16px 20px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.08);
+  overflow:visible;
+  padding:28px 20px;
+}
+
+.page-title{
+  font-size:20px;font-weight:700;color:var(--text);
+  text-align:center;margin-bottom:24px;
+}
+
+.pay-option{
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px 16px;
+  margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;
+  transition:border-color 0.2s;
+}
+.pay-option:hover{border-color:#ccc}
+.pay-option.selected{border-color:var(--primary);background:rgba(207,42,136,0.03)}
+
+.pay-option-right{display:flex;align-items:center;gap:12px;flex-direction:row-reverse}
+.pay-option-name{font-size:16px;font-weight:600;color:var(--text)}
+.pay-option-icon{width:40px;height:28px;display:flex;align-items:center;justify-content:center}
+.pay-option-icon img{max-width:40px;max-height:28px}
+
+.radio-circle{
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:border-color 0.2s;
+}
+.pay-option.selected .radio-circle{border-color:var(--primary)}
+.radio-inner{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--primary);
+  transform:scale(0);transition:transform 0.2s;
+}
+.pay-option.selected .radio-inner{transform:scale(1)}
+
+.summary-bar{
+  background:var(--bg);
+  border-radius:12px;
+  padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:8px;margin-bottom:0;
+  cursor:pointer;
+}
+.summary-title{font-size:16px;font-weight:700;color:var(--text)}
+.summary-arrow{color:var(--text-sec);display:flex}
+
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+.total-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.total-label{font-size:20px;font-weight:700;color:var(--text)}
+.total-val{font-size:20px;font-weight:700;color:var(--green)}
+
+.pay-btn{
+  width:100%;height:48px;border:none;
+  border-radius:12px;background:var(--gray-btn);
+  color:var(--text-muted);font-family:inherit;
+  font-size:16px;font-weight:700;cursor:pointer;
+  transition:background 0.2s,color 0.2s;
+}
+.pay-btn.on{background:var(--primary);color:#fff}
+.pay-btn.on:hover{filter:brightness(1.08)}
+
+.bnav{
+  position:sticky;bottom:0;background:var(--card);
+  border-top:1px solid var(--border);display:flex;
+  padding:6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:100;
+  margin-top:auto;
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--text-sec);font-size:10px;font-weight:600;
+  background:none;border:none;cursor:pointer;font-family:inherit;padding:4px 0;
+  text-decoration:none;
+}
+.bnav-item svg{width:22px;height:22px;color:var(--text-sec)}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div style="display:flex;align-items:center">
+      <img src="images/zain-logo-white.svg" width="130" height="36" alt="zain">
+    </div>
+    <div class="hdr-icons">
+      <button><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+      <button><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/></svg></button>
+      <button><svg width="22" height="22" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+
+  <div class="main-card">
+    <div class="page-title">اختر طريقة الدفع</div>
+
+    <div class="pay-option" data-method="knet">
+      <div class="radio-circle"><div class="radio-inner"></div></div>
+      <div class="pay-option-right">
+        <span class="pay-option-name">بطاقة السحب الآلي</span>
+        <div class="pay-option-icon">
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
+            <rect width="36" height="24" rx="4" fill="#003B7B"/>
+            <text x="18" y="15" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Arial">KNET</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay-option" data-method="credit">
+      <div class="radio-circle"><div class="radio-inner"></div></div>
+      <div class="pay-option-right">
+        <span class="pay-option-name">بطاقة ائتمان</span>
+        <div class="pay-option-icon">
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
+            <rect width="36" height="24" rx="4" fill="#f0f0f0" stroke="#ddd"/>
+            <rect x="4" y="6" width="28" height="3" rx="1" fill="#bbb"/>
+            <rect x="4" y="12" width="16" height="2" rx="1" fill="#ddd"/>
+            <rect x="4" y="17" width="10" height="2" rx="1" fill="#ddd"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay-option" data-method="paypal">
+      <div class="radio-circle"><div class="radio-inner"></div></div>
+      <div class="pay-option-right">
+        <span class="pay-option-name">PayPal</span>
+        <div class="pay-option-icon">
+          <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
+            <rect width="36" height="24" rx="4" fill="#f0f0f0" stroke="#ddd"/>
+            <text x="18" y="15" text-anchor="middle" fill="#003087" font-size="8" font-weight="700" font-family="Arial">PayPal</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-bar" onclick="history.back()">
+      <span class="summary-title">ملخص الدفع</span>
+      <span class="summary-arrow"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="total-row">
+      <span class="total-label">المجموع</span>
+      <span class="total-val" id="total-val">د.ك 6.000</span>
+    </div>
+
+    <button class="pay-btn" id="pay-btn" type="button">ادفع د.ك <span id="pay-amount">6.000</span></button>
+  </div>
+
+  <nav class="bnav">
+    <a class="bnav-item" href="index.html"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>الرئيسية</a>
+    <button class="bnav-item"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 5h6M9 19h6"/><circle cx="12" cy="12" r="3"/></svg>باقتي</button>
+    <button class="bnav-item"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-5"/><path d="M12 6V4M6 14H4M20 14h-2"/><path d="M7.76 9.05l-1-1.73M16.24 9.05l1-1.73"/></svg>الاستخدام</button>
+    <button class="bnav-item"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 2H5a2 2 0 00-2 2v16a2 2 0 002 2h14a2 2 0 002-2V8l-6-6z"/><path d="M15 2v6h6"/><path d="M7 13h10M7 17h7"/></svg>الفواتير</button>
+  </nav>
+
+</div>
+
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var amount = parseFloat(params.get('amount')) || 6;
+  var phone = params.get('phone') || '';
+  var method = '';
+
+  document.getElementById('total-val').textContent = 'د.ك ' + amount.toFixed(3);
+  document.getElementById('pay-amount').textContent = amount.toFixed(3);
+
+  var payBtn = document.getElementById('pay-btn');
+
+  document.querySelectorAll('.pay-option').forEach(function(opt){
+    opt.onclick = function(){
+      document.querySelectorAll('.pay-option').forEach(function(x){x.classList.remove('selected')});
+      this.classList.add('selected');
+      method = this.getAttribute('data-method');
+      payBtn.classList.add('on');
+    };
+  });
+
+  payBtn.onclick = function(){
+    if(!method) return;
+    if(method === 'knet'){
+      location.href = 'knet-payment.html?amount=' + amount + '&phone=' + phone;
+    } else if(method === 'credit'){
+      location.href = 'knet-payment.html?amount=' + amount + '&phone=' + phone + '&method=credit';
+    } else if(method === 'paypal'){
+      location.href = 'knet-payment.html?amount=' + amount + '&phone=' + phone + '&method=paypal';
+    }
+  };
+})();
+</script>
+</body>
+</html>

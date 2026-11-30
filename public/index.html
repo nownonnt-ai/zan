@@ -448,11 +448,11 @@ body{
     if(tab==='recharge'){
       if(rPh.value.length!==8){ document.getElementById('recharge-phone-error').classList.add('show'); return; }
       if(!this.classList.contains('on')) return;
-      location.href = 'knet-payment.html?amount=' + amt;
+      location.href = 'payment-method.html?amount=' + amt + '&phone=' + rPh.value;
     } else {
       if(bPh.value.length!==8){ document.getElementById('bill-phone-error').classList.add('show'); return; }
       if(!this.classList.contains('on')) return;
-      location.href = 'knet-payment.html?amount=0';
+      location.href = 'payment-method.html?amount=0&phone=' + bPh.value;
     }
   };
 })();
