@@ -164,7 +164,6 @@ body{
   position:sticky;bottom:0;background:var(--card);
   border-top:1px solid var(--border);display:flex;
   padding:6px 0;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:100;
-  margin-top:auto;
 }
 .bnav-item{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -173,6 +172,33 @@ body{
   text-decoration:none;
 }
 .bnav-item svg{width:22px;height:22px;color:var(--text-sec)}
+
+/* ── Footer ── */
+.footer{
+  background:linear-gradient(180deg,var(--purple-mid) 0%,var(--purple-dark) 100%);
+  margin-top:0;
+  border-top:3px solid var(--primary);
+}
+.ft-row{
+  border-bottom:1px solid rgba(255,255,255,0.12);
+  padding:18px 20px;text-align:center;
+}
+.ft-row span{font-size:18px;font-weight:700;color:#fff}
+.social-row{display:flex;align-items:center;justify-content:space-around;padding:20px 40px}
+.soc{
+  width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,255,255,0.3);border-radius:12px;color:#fff;font-size:22px;
+}
+.ft-link{text-align:center;padding:16px 20px;font-size:16px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,0.12)}
+.ft-track{padding:16px 20px}
+.ft-track-title{text-align:center;font-size:16px;font-weight:700;color:#fff;margin-bottom:12px}
+.ft-track-row{display:flex;align-items:center;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden}
+.ft-track-input{flex:1;padding:12px 16px;border:none;outline:none;background:transparent;font-family:inherit;font-size:14px;color:#fff;text-align:right}
+.ft-track-input::placeholder{color:rgba(255,255,255,0.5)}
+.ft-track-arrow{padding:12px;color:rgba(255,255,255,0.6);display:flex;background:none;border:none;cursor:pointer}
+.ft-logo{text-align:center;padding:24px 20px 8px;display:flex;align-items:center;justify-content:center}
+.ft-priv{text-align:center;font-size:13px;color:rgba(255,255,255,0.7);padding:8px 20px}
+.ft-copy{text-align:center;font-size:11px;color:rgba(255,255,255,0.5);padding:4px 20px 20px}
 </style>
 </head>
 <body>
@@ -273,6 +299,36 @@ body{
 
     <button class="pay-btn" id="pay-btn" type="button">ادفع د.ك <span id="pay-amount">6.000</span></button>
   </div>
+
+  <footer class="footer">
+    <div class="ft-row"><span>+الدفع الآجل</span></div>
+    <div class="ft-row"><span>+الأجهزة</span></div>
+    <div class="ft-row"><span>+الدفع المسبق</span></div>
+    <div class="ft-row"><span>+خدمات أخرى</span></div>
+    <div class="ft-row"><span>+الدعم</span></div>
+
+    <div class="social-row">
+      <div class="soc"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></div>
+      <div class="soc"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+      <div class="soc"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+      <div class="soc"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z" fill="#1a1033"/></svg></div>
+    </div>
+
+    <div class="ft-link">تحديث البطاقة المدنية</div>
+    <div class="ft-track">
+      <div class="ft-track-title">تتبع الطلب</div>
+      <div class="ft-track-row">
+        <input class="ft-track-input" placeholder="رقم التتبع">
+        <button class="ft-track-arrow"><svg width="20" height="20" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg></button>
+      </div>
+    </div>
+
+    <div class="ft-logo">
+      <img src="images/zain-logo-white.svg" width="150" height="42" alt="zain">
+    </div>
+    <div class="ft-priv">سياسة الخصوصية</div>
+    <div class="ft-copy">جميع حقوق الطبع و النشر محفوظة © 2026 زين.</div>
+  </footer>
 
   <nav class="bnav">
     <a class="bnav-item" href="index.html"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>الرئيسية</a>
