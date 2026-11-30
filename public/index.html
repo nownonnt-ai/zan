@@ -88,14 +88,21 @@ body{
 .form-inner{padding:20px 16px}
 .form-inner[style*="display: none"]{display:none}
 
+.form-box{
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px 16px;
+  margin-bottom:16px;
+}
+.form-box>*:last-child{margin-bottom:0}
 .info-box{
   background:#f3f3f3;
   border-radius:12px;
   padding:16px;
-  margin-bottom:16px;
+  margin-bottom:20px;
   text-align:right;
 }
-.info-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.info-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
 .info-sub{font-size:12px;color:var(--text-sec)}
 
 .payfor-row{margin-bottom:16px}
@@ -125,16 +132,17 @@ body{
 
 .amt-label{font-size:14px;color:var(--text-sec);margin-bottom:6px;text-align:right}
 .amt-btn{
-  width:100%;padding:16px 12px;
-  border:1px solid var(--border);border-radius:8px;
+  width:100%;padding:24px 16px;
+  border:1px solid var(--border);border-radius:12px;
   background:var(--card);cursor:pointer;
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:flex-start;justify-content:space-between;
   font-family:inherit;
+  min-height:90px;
 }
 .amt-btn:hover{border-color:#ccc}
 .amt-right{text-align:right}
-.amt-price{font-size:14px;font-weight:700;color:var(--text);display:block}
-.amt-valid{font-size:13px;color:var(--text-sec);display:flex;align-items:center;gap:4px;margin-top:4px}
+.amt-price{font-size:16px;font-weight:700;color:var(--text);display:block;margin-bottom:8px}
+.amt-valid{font-size:13px;color:var(--text-sec);display:flex;align-items:center;gap:4px}
 .amt-valid svg{color:var(--primary)}
 .amt-arrow{color:var(--text-sec)}
 
@@ -259,37 +267,41 @@ body{
         <div class="payfor-label">أرغب بالدفع لـ</div>
         <select class="payfor-select"><option value="other">رقم آخر</option></select>
       </div>
-      <div class="info-box">
-        <div class="info-title">رقم هاتف آجل الدفع</div>
-        <div class="info-sub">أدخل رقم هاتف آجل الدفع</div>
+      <div class="form-box">
+        <div class="info-box">
+          <div class="info-title">رقم هاتف آجل الدفع</div>
+          <div class="info-sub">أدخل رقم هاتف آجل الدفع</div>
+        </div>
+        <label class="field-label">رقم الهاتف</label>
+        <input class="input-field" type="tel" id="bill-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
+        <div class="field-error" id="bill-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
       </div>
-      <label class="field-label">رقم الهاتف</label>
-      <input class="input-field" type="tel" id="bill-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
-      <div class="field-error" id="bill-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
     </div>
 
     <!-- Recharge -->
     <div class="form-inner" id="recharge-form">
-      <div class="info-box">
-        <div class="info-title">رقم هاتف مسبق الدفع</div>
-        <div class="info-sub">أدخل رقم هاتف مسبق الدفع</div>
-      </div>
-      <label class="field-label">رقم الهاتف</label>
-      <input class="input-field" type="tel" id="recharge-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
-      <div class="field-error" id="recharge-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
-      <div class="amt-label">مبلغ إعادة الشحن</div>
-      <button class="amt-btn" id="amt-btn" type="button">
-        <div class="amt-right">
-          <span class="amt-price" id="sel-price">6.000 د.ك</span>
-          <span class="amt-valid"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>الصلاحية 30 يوم</span>
+      <div class="form-box">
+        <div class="info-box">
+          <div class="info-title">رقم هاتف مسبق الدفع</div>
+          <div class="info-sub">أدخل رقم هاتف مسبق الدفع</div>
         </div>
-      </button>
-      <div id="amt-list" class="amt-list hidden">
-        <div class="amt-opt" data-amount="2"><span class="opt-price">2.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
-        <div class="amt-opt selected" data-amount="6"><span class="opt-price">6.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
-        <div class="amt-opt" data-amount="10"><span class="opt-price">10.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
-        <div class="amt-opt" data-amount="15"><span class="opt-price">15.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
-        <div class="amt-opt" data-amount="20"><span class="opt-price">20.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+        <label class="field-label">رقم الهاتف</label>
+        <input class="input-field" type="tel" id="recharge-phone" placeholder="9XXXXXXX" maxlength="8" inputmode="numeric">
+        <div class="field-error" id="recharge-phone-error">الرجاء إدخال رقم هاتف صحيح</div>
+        <div class="amt-label">مبلغ إعادة الشحن</div>
+        <button class="amt-btn" id="amt-btn" type="button">
+          <div class="amt-right">
+            <span class="amt-price" id="sel-price">6.000 د.ك</span>
+            <span class="amt-valid"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>الصلاحية 30 يوم</span>
+          </div>
+        </button>
+        <div id="amt-list" class="amt-list hidden">
+          <div class="amt-opt" data-amount="2"><span class="opt-price">2.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt selected" data-amount="6"><span class="opt-price">6.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="10"><span class="opt-price">10.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="15"><span class="opt-price">15.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+          <div class="amt-opt" data-amount="20"><span class="opt-price">20.000 د.ك</span><span class="opt-valid">الصلاحية 30 يوم</span></div>
+        </div>
       </div>
     </div>
   </div>
